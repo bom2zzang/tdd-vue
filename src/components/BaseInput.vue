@@ -14,13 +14,15 @@ const props = defineProps<{
   // 외부에서 내려주는 에러(서버/상위 폼 에러 등). 있으면 이게 우선.
   error?: string;
 
-  // ✅ 추가: 내부 validation rules
+  // 내부 validation rules
   required?: boolean;
   minLength?: number;
 
-  // ✅ 추가: 메시지 커스텀(옵션)
+  // 메시지 커스텀(옵션)
   requiredMessage?: string;
   minLengthMessage?: string;
+
+  submitted?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -31,7 +33,7 @@ const generatedId = `base-input-${++uid}`;
 const inputId = computed(() => props.id ?? generatedId);
 const errorId = computed(() => `${inputId.value}-error`);
 
-// ✅ 추가: blur 이후부터 에러를 노출하기 위한 상태
+// blur 이후부터 에러를 노출하기 위한 상태
 const touched = ref(false);
 
 const getValidationError = (value: string): string | undefined => {
@@ -53,10 +55,11 @@ const getValidationError = (value: string): string | undefined => {
 
 const internalError = computed(() => getValidationError(props.modelValue));
 
-// ✅ 외부 에러가 있으면 항상 그걸 보여줌. 없으면 touched 이후 내부 에러 노출.
+// 외부 에러가 있으면 항상 그걸 보여줌. 없으면 touched 이후 내부 에러 노출.
 const displayError = computed(() => {
   if (props.error) return props.error;
-  if (!touched.value) return undefined;
+  const shouldShow = touched.value || props.submitted === true;
+  if (!shouldShow) return undefined;
   return internalError.value;
 });
 
@@ -68,7 +71,6 @@ const ariaDescribedBy = computed(() =>
 const onInput = (e: Event) => {
   emit("update:modelValue", (e.target as HTMLInputElement).value);
   // touched 이후에는 입력할 때마다(실시간) 에러가 사라질 수 있게 자연스럽게 동작
-  // (추가 코드는 필요 없음: computed가 modelValue 기반으로 갱신됨)
 };
 
 const onBlur = () => {

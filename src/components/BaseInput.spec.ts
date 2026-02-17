@@ -104,7 +104,7 @@ describe("BaseInput", () => {
       expect(wrapper.find('[role="alert"]').exists()).toBe(true);
 
       await wrapper.get("input").setValue("a");
-      // ✅ 부모가 v-model로 값을 내려주는 것처럼 흉내
+      // 부모가 v-model로 값을 내려주는 것처럼 흉내
       await wrapper.setProps({ modelValue: "a" });
 
       expect(wrapper.find('[role="alert"]').exists()).toBe(false);
@@ -120,7 +120,7 @@ describe("BaseInput", () => {
       });
 
       await wrapper.get("input").setValue("ab");
-      await wrapper.setProps({ modelValue: "ab" }); // ✅ 중요
+      await wrapper.setProps({ modelValue: "ab" });
 
       expect(wrapper.find('[role="alert"]').exists()).toBe(false);
 
@@ -130,7 +130,7 @@ describe("BaseInput", () => {
       );
 
       await wrapper.get("input").setValue("abc");
-      await wrapper.setProps({ modelValue: "abc" }); // ✅ 중요
+      await wrapper.setProps({ modelValue: "abc" });
 
       expect(wrapper.find('[role="alert"]').exists()).toBe(false);
     });
